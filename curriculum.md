@@ -8,6 +8,7 @@
 > - [**Kotlin Coroutines & Flow — JetBrains Official Guide (Dịch chuẩn 1:1)**](official-coroutines-guide/README.md) bám sát cẩm nang cốt lõi ngôn ngữ từ JetBrains.
 > - [**Android Coroutines & Flow — Google Official Guide (Dịch chuẩn 1:1)**](official-android-coroutines-flow/README.md) bám sát tài liệu chính thức từ Google Android Developers (`developer.android.com`).
 > - [**Jetpack Compose State — Google Official Guide (Dịch chuẩn 1:1)**](official-android-compose-state/README.md) bám sát tài liệu chính thức về State, State Hoisting, Saving State, Phases & Snapshot System từ Google Android Developers.
+> - [**Chuyên Đề Kiến Trúc & Kỹ Thuật Chuyên Sâu (System & Concurrency Internals)**](advanced-internals/README.md) phân tích chuyên sâu các vấn đề kỹ thuật cốt lõi: Structured Concurrency, Dispatchers, Backpressure, Operators và Vòng đời Android.
 
 ---
 
@@ -288,10 +289,244 @@
 
 ---
 
+## Module 6 — Adaptive & Responsive UI (Multi-Device Mastery)
+*Kỹ nghệ xây dựng giao diện đa thiết bị thực chiến: Điện thoại nhỏ, Màn hình gập (Foldables), Tablets, ChromeOS & Chế độ Đa nhiệm tự do (Freeform/DeX).*
+
+### Bài 22 — Window Size Classes & Canonical Layouts ✅
+**File:** `module-6-adaptive-ui/22-window-size-classes-canonical-layouts.md`  
+**Mục tiêu:** Làm chủ 3 cấp độ kích thước màn hình Compact/Medium/Expanded, triệt tiêu tư duy "kéo dãn UI", triển khai List-Detail & Supporting Pane với Material 3 Adaptive Suite.  
+**Key topics:**
+- Bản chất `WindowMetrics` vs `Configuration.screenWidthDp` trong Multi-window
+- 3 chuẩn kích thước: `Compact` (<600dp), `Medium` (600-840dp), `Expanded` (>840dp)
+- Canonical Layouts: List-Detail, Supporting Pane, Feed Layout
+- Thư viện `androidx.compose.material3.adaptive`: `ListDetailPaneScaffold` & `ThreePaneScaffoldNavigator`
+- Quản lý BackStack 2 tầng (Back navigation trên Phone vs Tablet)
+- Triển khai Adaptive E-Commerce Inbox và Responsive UI Testing
+
+---
+
+### Bài 23 — Foldables, Dual-Screen & Posture Recognition ✅
+**File:** `module-6-adaptive-ui/23-foldables-dual-screen-postures.md`  
+**Mục tiêu:** Xử lý rãnh gập phần cứng (Hinge), tính toán vùng cảm ứng chết (Dead touch zones), nhận diện tư thế Tabletop/Book mode bằng WindowManager.  
+**Key topics:**
+- Cảm biến bản lề và `androidx.window:window`: `FoldingFeature`
+- Postures: `HALF_OPENED` (Tabletop mode, Book mode) vs `FLAT`
+- `separationBounds` & Occlusion Avoidance: Tránh rãnh gập cắt đôi nội dung
+- Xử lý xung đột Layout Jitter khi gập/mở máy cực nhanh (Fold/Unfold storm)
+- Triển khai Dual-Screen Video Player & Camera Dashboard
+
+---
+
+### Bài 24 — Adaptive Navigation & Đa Phương Thức Nhập Liệu ✅
+**File:** `module-6-adaptive-ui/24-adaptive-navigation-input.md`  
+**Mục tiêu:** Chuyển đổi linh hoạt cấu trúc điều hướng theo kích thước và hỗ trợ toàn diện Chuột, Bàn di chuột (Trackpad), Bàn phím cơ và Bút cảm ứng (Stylus).  
+**Key topics:**
+- `NavigationSuiteScaffold`: Tự động switch `NavigationBar` $\to$ `NavigationRail` $\to$ `PermanentNavigationDrawer`
+- Pointer Hover States, Custom Cursor Icon và Mouse Scroll Wheel handling
+- Hardware Keyboard Shortcuts: Focus Requesters và `Modifier.onKeyEvent`
+- Stylus & Palm Rejection: Phân biệt Touch vs Stylus, Hover Preview Tooltips
+- Xây dựng Desktop-class Productivity Dashboard trên Android Tablet
+
+---
+
+## Module 7 — Advanced Motion & Choreography
+*Làm chủ đường ống dựng hình 120 FPS, Shared Element Transitions và cử chỉ vật lý tự nhiên.*
+
+### Bài 25 — Kiến Trúc Render & Tối Ưu Hóa 120 FPS ✅
+**File:** `module-7-advanced-motion/25-rendering-pipeline-120fps.md`  
+**Mục tiêu:** Nắm vững VSYNC, RenderThread, Skia/Vulkan, bỏ qua Recomposition & Layout phase để animate trực tiếp tại Draw Phase trên GPU.  
+**Key topics:**
+- Vòng đời Frame: Choreographer $\to$ VSYNC $\to$ Compose 3 Phases $\to$ RenderThread
+- Frame Budget: 16.6ms (60Hz) vs 8.3ms (120Hz ProMotion/Smooth Display)
+- Bỏ qua Composition & Layout: Tại sao `Modifier.graphicsLayer { ... }` là cứu cánh cho 120 FPS
+- Đo đạc thực chiến: Phân tích đồ thị Perfetto Trace, Systrace & Layout Inspector
+- Xây dựng High-Frequency Stock Ticker Animation 120 FPS không drop frame
+
+---
+
+### Bài 26 — Shared Element Transitions (Navigation 2.8+) ✅
+**File:** `module-7-advanced-motion/26-shared-element-transitions.md`  
+**Mục tiêu:** Triển khai hoạt họa chuyển đổi phần tử dùng chung mượt mà cấp độ Apple/Google Store, khắc phục méo chữ và giật ảnh mạng.  
+**Key topics:**
+- `SharedTransitionLayout`, `sharedElement`, `sharedBounds` trong Navigation Compose
+- Cơ chế Overlay Rendering và Spatial Coordinate Mapping
+- Khắc phục lỗi kinh điển: Async Image (Coil/Glide) chưa load xong, Aspect Ratio mismatch
+- Text Morphing: Tránh kéo dãn chữ dị dạng (Scale matrix vs Font size animation)
+- Triển khai Product Hero Image Transition chuẩn Production
+
+---
+
+### Bài 27 — Cử Chỉ Vật Lý Phức Tạp & AnchoredDraggable ✅
+**File:** `module-7-advanced-motion/27-gesture-physics-anchored-draggable.md`  
+**Mục tiêu:** Thay thế Swipeable cũ bằng AnchoredDraggable, bảo toàn vận tốc ngón tay với Spring Physics và xử lý lồng ghép Nested Scrolling.  
+**Key topics:**
+- `AnchoredDraggable` API: Anchors, Drag thresholds & VelocityTracker
+- Spring Physics vs Tween: Tại sao hoạt họa di động bắt buộc phải dùng vật lý lò xo
+- Nested Scrolling Coordination: Phân chia touch priority giữa Child scroll và Parent gesture
+- Hiệu ứng dây thun (Rubber-band overscroll) chuẩn mượt mà
+- Xây dựng Interactive Swipe-to-Dismiss 2 chiều và BottomSheet 3 nấc vật lý
+
+---
+
+## Module 8 — Micro-interactions & Xúc Giác Tactile
+*Nghệ thuật hoàn thiện sản phẩm triệu đô: Haptic feedback, button morphing, particle effects và chuẩn tiếp cận.*
+
+### Bài 28 — Haptic Feedback Engine & Nghệ Thuật Thiết Kế Xúc Giác ✅
+**File:** `module-8-micro-interactions/28-haptic-feedback-engine.md`  
+**Mục tiêu:** Thiết kế hệ thống rung đa tầng từ phần cứng (LRA vs ERM), điều khiển biên độ và dạng sóng Waveform tạo xúc giác tinh tế.  
+**Key topics:**
+- Phần cứng rung: Linear Resonant Actuator (LRA) vs Eccentric Rotating Mass (ERM)
+- `LocalHapticFeedback` vs `Vibrator` / `VibrationEffect.createWaveform()`
+- Tactile UX Guide: Phản hồi Tick (picker wheel), Click (switch/slider), Double Buzz (error/warning)
+- Tương thích ngược từ Android 8 đến Android 15 và xử lý phân mảnh thiết bị
+- Triển khai Unified Haptic Engine cho ứng dụng Fintech/Banking
+
+---
+
+### Bài 29 — Delightful Micro-States & Tương Tác Sống Động ✅
+**File:** `module-8-micro-interactions/29-delightful-micro-states.md`  
+**Mục tiêu:** Biến các nút bấm khô khan thành thành phần tương tác giàu cảm xúc: Button morphing, Particle bursts và Custom Indication.  
+**Key topics:**
+- Morphing Action Button: Normal $\to$ Squishy Press $\to$ Loading Spinner $\to$ Checkmark
+- Custom `Indication` & `RippleNode`: Tạo hiệu ứng co giãn bề mặt (Squishy scale down on press)
+- Particle Burst Emitter: Bắn hạt pháo hoa/tim bay bằng Skia Canvas
+- Tách bạch Motion State Machine ra khỏi Business Logic
+- Xây dựng Trọn bộ Reusable Micro-Components cho Design System
+
+---
+
+### Bài 30 — Accessibility (A11y) & Inclusive Motion ✅
+**File:** `module-8-micro-interactions/30-accessibility-inclusive-motion.md`  
+**Mục tiêu:** Đảm bảo trải nghiệm tiếp cận cho người dùng nhạy cảm với chuyển động hoặc khiếm thị theo chuẩn WCAG.  
+**Key topics:**
+- Tôn trọng cài đặt hệ thống: `prefers-reduced-motion` (Tự động chuyển Motion sang Crossfade)
+- Live Semantics cho Screen Readers: Cập nhật TalkBack khi micro-interaction kết thúc
+- Touch Target: Đảm bảo vùng bấm luôn tối thiểu 48x48dp kể cả khi component thu nhỏ
+- High Contrast & Dynamic Type scaling kết hợp với hoạt họa
+- Triển khai Accessible Motion Modifier dùng chung cho toàn bộ app
+
+---
+
+## Module 9 — Rich Vector Motion: Lottie & Beyond
+*Khai thác After Effects và đồ họa chuyển động thời gian thực: Tối ưu bộ nhớ, CPU, và ma trận lựa chọn công nghệ.*
+
+### Bài 31 — Lottie Compose Deep Dive: Kỹ Thuật Động Hóa & Theming ✅
+**File:** `module-9-vector-motion/31-lottie-compose-dynamic-theming.md`  
+**Mục tiêu:** Nắm vững cơ chế render của Lottie JSON, đổi màu sắc theo Dark/Light theme thời gian thực và đồng bộ với cử chỉ cuộn trang.  
+**Key topics:**
+- Cơ chế Lottie Engine: Parse JSON $\to$ Layer Hierarchy $\to$ Canvas Draw Loop
+- `rememberLottieDynamicProperties`: Đổi màu vector, text theo Material 3 ColorScheme
+- Interactive Scrubbing: Đồng bộ tiến trình Lottie theo ScrollState hoặc Slider
+- Quản lý Markers: Tích hợp Intro - Loop - Outro trong 1 file JSON duy nhất
+- Triển khai Lottie Onboarding Pager tương tác thời gian thực
+
+---
+
+### Bài 32 — Lottie Profiling, Caching & Tối Ưu Hiệu Năng Bộ Nhớ ✅
+**File:** `module-9-vector-motion/32-lottie-performance-profiling.md`  
+**Mục tiêu:** Triệt tiêu hiện tượng drop frame và rò rỉ RAM do Lottie gây ra trong môi trường production triệu người dùng.  
+**Key topics:**
+- Nguyên nhân giật lag: Quá tải Main Thread do lạm dụng Masks & Mattes trong After Effects
+- Bộ nhớ đệm đa tầng: `LottieCompositionCache`, Network vs Raw Asset Preloading
+- `RenderMode.HARDWARE` vs `RenderMode.SOFTWARE` — Khi nào nên chọn cái nào?
+- Checklist quy chuẩn xuất file After Effects dành cho UI/UX Designer
+- Bắt lỗi Memory Leak từ nhúng Bitmap Asset qua Android Studio Memory Profiler
+
+---
+
+### Bài 33 — Ma Trận Quyết Định Kiến Trúc: Lottie vs AVD vs Rive vs Native Canvas ✅
+**File:** `module-9-vector-motion/33-motion-decision-matrix.md`  
+**Mục tiêu:** Đưa ra quyết định kiến trúc đúng đắn giữa 4 giải pháp chuyển động: AnimatedVectorDrawable, Lottie, Rive và Native Compose Canvas.  
+**Key topics:**
+- Phân tích chi tiết: CPU, GPU, Memory footprint, APK Size, Độ trễ khởi động
+- **AnimatedVectorDrawable (AVD)**: Chạy trên RenderThread độc lập, 0% CPU main thread
+- **Rive**: State Machine thời gian thực, dung lượng siêu nhẹ, tương lai của tương tác
+- **Native Canvas**: Sức mạnh tuyệt đối cho biểu đồ và hiệu ứng thủ công
+---
+
+## Chuyên Đề Kiến Trúc & Kỹ Thuật Chuyên Sâu (System & Concurrency Internals)
+*Phân tích tận gốc cơ chế máy ảo JVM, điều phối luồng OS, Work-Stealing, lan truyền ngoại lệ và xử lý áp lực ngược.*
+
+### Bài AI-01 — Kotlin Coroutines & Kiến Trúc Đồng Thời Nâng Cao ✅
+**File:** `advanced-internals/01-coroutines-advanced-concurrency.md`  
+**Mục tiêu:** Nắm vững bản chất máy ảo của Structured Concurrency, Dispatchers Scheduler, Exception Propagation và Cooperative Cancellation.  
+**Key topics:**
+- Structured Concurrency & Job Hierarchy — Completion Guarantee và Cascading Cancellation
+- `coroutineScope` vs `supervisorScope` — Ranh giới thất bại hai chiều vs một chiều
+- `GlobalScope` Anti-pattern — Rủi ro rò rỉ bộ nhớ và phá vỡ cấu trúc
+- Dispatchers Internals — Work-Stealing Pool (`Default`), Elastic Pool (`IO`), Queue Bypass (`Main.immediate`), Thread jumping (`Unconfined`)
+- `Dispatchers.IO` & `Default` Worker sharing — `CoroutineScheduler` mechanics
+- `limitedParallelism` — Kiểm soát tranh chấp tài nguyên (Resource Contention) không cần cấp phát ThreadPool mới
+- `SupervisorJob` Pitfall — Tại sao truyền `SupervisorJob` vào `launch` con là vô tác dụng
+- `CoroutineExceptionHandler` Scope — Vị trí hợp lệ và lý do `async` đóng gói ngoại lệ
+- Cooperative Cancellation — Cancellation Checkpoints, `ensureActive()`, `yield()`
+- Dọn dẹp tài nguyên trong `finally` — Cơ chế bảo vệ của `withContext(NonCancellable)`
+
+---
+
+### Bài AI-02 — Kotlin Flow, Backpressure & Vòng Đời Android ✅
+**File:** `advanced-internals/02-flow-mechanisms-backpressure-lifecycle.md`  
+**Mục tiêu:** Làm chủ kiến trúc luồng phản ứng, ma trận StateFlow/SharedFlow/Channel, 4 chiến lược kiểm soát Backpressure và kỹ thuật thu thập Flow nhận biết vòng đời.  
+**Key topics:**
+- Kiến trúc tam giác — `StateFlow` vs `SharedFlow` vs `Channel` (Cold/Hot, Unicast/Multicast, State/Event)
+- Khi nào bắt buộc dùng `Channel` thay vì `SharedFlow` — One-time events và single-consumer guarantee
+- Hiện tượng Backpressure — 4 chiến lược kiểm soát: Suspension, Buffering, Conflation (`conflate`), Cancellation (`collectLatest`)
+- Flattening Operators — `flatMapConcat` (tuần tự), `flatMapMerge` (song song), `flatMapLatest` (hủy tác vụ cũ)
+- Combining Operators — `combine`, `zip`, `merge`
+- Context Preservation Invariant — Tại sao cấm `withContext` trong `flow { }` builder
+- Toán tử `flowOn` — Tách rời execution context thông qua kênh đệm ngầm Channel
+- Nguy cơ thu thập Flow bằng `lifecycleScope.launch` khi app vào background (`STOPPED`)
+- `repeatOnLifecycle` vs `flowWithLifecycle` — Tự động hủy và tái kích hoạt coroutine
+---
+
+### Bài AI-03 — Jetpack Compose 3 Giai Đoạn & Chu Trình Hiển Thị ✅
+**File:** `advanced-internals/03-compose-phases-and-rendering-pipeline.md`  
+**Mục tiêu:** Hiểu sâu cách Compose biến State thành điểm ảnh trên màn hình, cấu trúc dữ liệu SlotTable (Gap Buffer), thuật toán Single-Pass Measure và kỹ thuật hoãn đọc State đạt 120 FPS.  
+**Key topics:**
+- 3 bước vẽ màn hình: Composition ("hiển thị gì?"), Layout ("đo và đặt ở đâu?"), Drawing ("vẽ thế nào?")
+- `SlotTable` & `Gap Buffer` — Cấu trúc mảng phẳng, Positional Memoization, tại sao không dùng Virtual DOM
+- `Composer` & `LayoutNode` — Cây giao diện thực tế thay thế hệ thống Android View cũ
+- Thuật toán Single-Pass Measurement $O(N)$ — Loại bỏ hoàn toàn lỗi Multi-pass $O(2^N)$ của View cũ
+- Đo đạc (Measure) vs Đặt vị trí (Place) — Lan truyền `Constraints` và tọa độ `placeRelative()`
+- `SubcomposeLayout` — Bản chất, trường hợp áp dụng (`LazyColumn`, `BoxWithConstraints`) và chi phí đánh đổi
+- Pha Drawing & Graphics Pipeline — Ghi nhận `DisplayList`, `RenderNode`, `RenderThread` và GPU
+- Hoãn đọc State (Deferring State Reads) — Đọc State dạng Lambda, bỏ qua Composition/Layout, nhảy thẳng sang Draw đạt 120 FPS
+
+---
+
+### Bài AI-04 — Jetpack Compose Recomposition, Snapshot System & Skiko/Skia ✅
+**File:** `advanced-internals/04-compose-recomposition-snapshot-skia.md`  
+**Mục tiêu:** Nắm vững cơ chế Smart Recomposition, phân tích bytecode tham số ẩn `$changed` (bitmask), kiến trúc MVCC Snapshot System và đường ống đồ họa Skia/Skiko.  
+**Key topics:**
+- Smart Recomposition — Chia nhỏ thành các `RecomposeScope` độc lập, thu hẹp bán kính ảnh hưởng
+- Compiler Bytecode Transformation — Ý nghĩa của tham số ẩn `$composer` và bitmask 3-bit `$changed` để skip hàm
+- Snapshot State System (MVCC) — `StateObject`, `StateRecord`, danh sách liên kết phiên bản
+- Cơ chế theo dõi đọc/ghi tự động — `readable()` và `writable()` hook
+- Quản lý bản chụp — `takeSnapshot()`, `takeMutableSnapshot()`, commit với `apply()` và `sendApplyNotifications()`
+- 3 Chính sách so sánh biến đổi — `structuralEqualityPolicy`, `referentialEqualityPolicy`, `neverEqualPolicy`
+- Tầng đồ họa Skia & Skiko — C++ 2D Graphics Engine, HWUI trên Android, cầu nối Skiko đa nền tảng
+- Luồng đồ họa từ Composable đến GPU — DrawScope $\rightarrow$ DisplayList $\rightarrow$ RenderThread $\rightarrow$ Skia Shaders $\rightarrow$ GPU Rasterization
+
+---
+
+### Bài AI-05 — Jetpack Compose Tính Ổn Định (@Stable, @Immutable) & Cạm Bẫy Hiệu Năng ✅
+**File:** `advanced-internals/05-compose-stability-boxing-lambda-pitfalls.md`  
+**Mục tiêu:** Làm chủ hệ thống phân loại tính ổn định, hiểu bản chất hợp đồng `@Stable`/`@Immutable`, giải mã bẫy `List<T>`, tối ưu với Strong Skipping Mode và triệt tiêu 3 cạm bẫy hiệu năng runtime.  
+**Key topics:**
+- Phân loại tính ổn định của Compiler — `Stable`, `Immutable` và `Unstable`, điều kiện để một Composable được Skippable
+- Hợp đồng kỹ thuật `@Stable` và `@Immutable` — Hậu quả đóng băng giao diện (Stale UI) khi "nói dối" trình biên dịch
+- Vấn nạn `List<T>` Unstable dưới tầng JVM — 3 giải pháp chuẩn mực (`ImmutableList`, Wrapper class, Strong Skipping)
+- Strong Skipping Mode (Kotlin 2.0+) — Cơ chế so sánh con trỏ `===` cho Unstable parameters và tự động memoize Lambda
+- Cạm bẫy Ép kiểu ngầm (Primitive Boxing) — Áp lực bộ nhớ Heap và GC churn khi dùng `mutableStateOf(0)`, giải pháp với `mutableIntStateOf(0)`
+- Cạm bẫy Tạo lại Lambda (Lambda Reallocation) — Non-capturing (Singleton) vs Capturing (Tạo mới liên tục)
+- Cạm bẫy Method References — Tại sao `viewModel::onClick` tạo instance `Function` mới ở mỗi chu kỳ và cách phòng ngừa
+
+---
+
 ## Prerequisites
 
 ```
-Kotlin cơ bản → OOP/FP concepts → Coroutines basics (Bài 01) → Bắt đầu từ Bài 02
+Kotlin cơ bản → OOP/FP concepts → Coroutines basics (Bài 01) → Compose Basics (Bài 10) → Advanced Motion & Adaptive (Bài 22+)
 ```
 
 ## Ký hiệu trạng thái
@@ -302,3 +537,4 @@ Kotlin cơ bản → OOP/FP concepts → Coroutines basics (Bài 01) → Bắt �
 | 🔄 | Đang viết |
 | 🔲 | Chưa viết |
 | 🔁 | Cần cập nhật |
+
